@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071426">
+  <title>NOVARYX AI — One Platform. Infinite Possibilities.</title>
+  <style>
+    :root { --bg:#071426; --panel:#10243d; --cyan:#35d7f2; --text:#f4f8ff; --muted:#a9bad0; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; font-family:Arial, sans-serif; color:var(--text); background:radial-gradient(circle at top right,#123c60 0,transparent 38%),var(--bg); }
+    header { display:flex; justify-content:space-between; align-items:center; padding:20px 7%; border-bottom:1px solid #ffffff18; }
+    .logo { font-size:22px; font-weight:800; letter-spacing:1px; color:var(--cyan); }
+    select { background:var(--panel); color:white; border:1px solid #ffffff35; padding:9px; border-radius:8px; }
+    main { width:min(850px,90%); margin:70px auto; text-align:center; }
+    h1 { font-size:clamp(34px,7vw,58px); margin:0 0 14px; }
+    h1 span { color:var(--cyan); }
+    .tagline { color:var(--muted); font-size:18px; margin-bottom:38px; }
+    .card { background:#10243ddd; border:1px solid #ffffff20; border-radius:18px; padding:25px; text-align:left; box-shadow:0 18px 55px #0005; }
+    .card h2 { margin-top:0; font-size:22px; }
+    #answer { min-height:80px; color:var(--muted); line-height:1.6; white-space:pre-wrap; }
+    form { display:flex; gap:10px; margin-top:18px; }
+    input { flex:1; min-width:0; padding:15px; border-radius:10px; border:1px solid #ffffff30; background:#071426; color:white; font-size:16px; }
+    button { border:0; border-radius:10px; padding:0 22px; background:var(--cyan); color:#041321; font-weight:700; font-size:16px; cursor:pointer; }
+    .note { color:var(--muted); font-size:13px; margin-top:18px; text-align:center; }
+    footer { text-align:center; color:#8296ae; font-size:13px; padding:25px; }
+    @media(max-width:520px) { main{margin:48px auto}.card{padding:18px}form{flex-direction:column}button{padding:14px} }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">NOVARYX AI</div>
+    <select id="language" aria-label="Language">
+      <option value="ht">Kreyòl</option>
+      <option value="fr">Français</option>
+      <option value="en">English</option>
+    </select>
+  </header>
+  <main>
+    <h1 id="title">Byenveni sou <span>NOVARYX AI</span></h1>
+    <p class="tagline">One Platform. Infinite Possibilities.</p>
+    <section class="card">
+      <h2 id="heading">Asistan entèlijan ou</h2>
+      <p id="intro">Poze yon kesyon, ekri yon lide, oswa dekri sa ou bezwen èd avèk li.</p>
+      <div id="answer" aria-live="polite">NOVARYX AI pare pou ede w. Ekri yon mesaj anba a pou kòmanse.</div>
+      <form id="chatForm">
+        <input id="message" type="text" placeholder="Ekri mesaj ou la..." autocomplete="off" required>
+        <button id="send" type="submit">Voye</button>
+      </form>
+      <p class="note" id="note">Sa a se premye demonstrasyon NOVARYX AI. Asistan IA reyèl la ap bezwen koneksyon ak yon sèvis entèlijans atifisyèl.</p>
+    </section>
+  </main>
+  <footer>© 2027 NOVARYX AI · One Platform. Infinite Possibilities.</footer>
+  <script>
+    const translations = {
+      ht: {title:'Byenveni sou <span>NOVARYX AI</span>',heading:'Asistan entèlijan ou',intro:'Poze yon kesyon, ekri yon lide, oswa dekri sa ou bezwen èd avèk li.',welcome:'NOVARYX AI pare pou ede w. Ekri yon mesaj anba a pou kòmanse.',placeholder:'Ekri mesaj ou la...',send:'Voye',note:'Sa a se premye demonstrasyon NOVARYX AI. Asistan IA reyèl la ap bezwen koneksyon ak yon sèvis entèlijans atifisyèl.',reply:'Mèsi paske ou itilize NOVARYX AI! Vèsyon demonstrasyon sa a poko konekte ak yon motè IA. N ap ajoute fonksyon sa a nan pwochen etap la.'},
+      fr: {title:'Bienvenue sur <span>NOVARYX AI</span>',heading:'Votre assistant intelligent',intro:'Posez une question, partagez une idée ou décrivez ce dont vous avez besoin.',welcome:'NOVARYX AI est prêt à vous aider. Écrivez un message ci-dessous pour commencer.',placeholder:'Écrivez votre message...',send:'Envoyer',note:'Ceci est la première démonstration de NOVARYX AI. Le véritable assistant IA devra être connecté à un service d’intelligence artificielle.',reply:'Merci d’utiliser NOVARYX AI ! Cette démonstration n’est pas encore connectée à un moteur IA. Nous ajouterons cette fonction à la prochaine étape.'},
+      en: {title:'Welcome to <span>NOVARYX AI</span>',heading:'Your intelligent assistant',intro:'Ask a question, share an idea, or describe what you need help with.',welcome:'NOVARYX AI is ready to help. Write a message below to get started.',placeholder:'Type your message...',send:'Send',note:'This is the first NOVARYX AI demo. The real AI assistant still needs to be connected to an AI service.',reply:'Thanks for using NOVARYX AI! This demo is not connected to an AI engine yet. We will add that feature in the next step.'}
+    };
+    const language = document.getElementById('language');
+    function setLanguage(code) {
+      const t = translations[code];
+      document.getElementById('title').innerHTML = t.title;
+      document.getElementById('heading').textContent = t.heading;
+      document.getElementById('intro').textContent = t.intro;
+      document.getElementById('answer').textContent = t.welcome;
+      document.getElementById('message').placeholder = t.placeholder;
+      document.getElementById('send').textContent = t.send;
+      document.getElementById('note').textContent = t.note;
+      document.documentElement.lang = code;
+    }
+    language.addEventListener('change', e => setLanguage(e.target.value));
+    document.getElementById('chatForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const t = translations[language.value];
+      const msg = document.getElementById('message');
+      if (!msg.value.trim()) return;
+      document.getElementById('answer').textContent = t.reply;
+      msg.value = '';
+    });
+  </script>
+</body>
+</html>
